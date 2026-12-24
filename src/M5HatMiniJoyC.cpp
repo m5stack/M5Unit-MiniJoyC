@@ -1,7 +1,7 @@
 #include "M5HatMiniJoyC.h"
 
-void M5HatMiniJoyC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                               uint8_t length) {
+void M5HatMiniJoyC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     _wire->beginTransmission(addr);
     _wire->write(reg);
     for (int i = 0; i < length; i++) {
@@ -10,8 +10,8 @@ void M5HatMiniJoyC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     _wire->endTransmission();
 }
 
-void M5HatMiniJoyC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                              uint8_t length) {
+void M5HatMiniJoyC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     uint8_t index = 0;
     _wire->beginTransmission(addr);
     _wire->write(reg);
@@ -22,8 +22,8 @@ void M5HatMiniJoyC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     }
 }
 
-bool M5HatMiniJoyC::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl,
-                          uint32_t speed) {
+bool M5HatMiniJoyC::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl, uint32_t speed)
+{
     _wire  = wire;
     _addr  = addr;
     _sda   = sda;
@@ -40,7 +40,8 @@ bool M5HatMiniJoyC::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl,
     }
 }
 
-uint16_t M5HatMiniJoyC::getADCValue(minijoyc_adc_index_t index) {
+uint16_t M5HatMiniJoyC::getADCValue(minijoyc_adc_index_t index)
+{
     uint8_t data[4];
     if (index > 2) return 0;
     uint8_t reg = index * 2 + ADC_VALUE_REG;
@@ -49,8 +50,8 @@ uint16_t M5HatMiniJoyC::getADCValue(minijoyc_adc_index_t index) {
     return value;
 }
 
-uint16_t M5HatMiniJoyC::getPOSValue(minijoyc_pos_index_t index,
-                                    minijoyc_pos_read_mode_t bit) {
+uint16_t M5HatMiniJoyC::getPOSValue(minijoyc_pos_index_t index, minijoyc_pos_read_mode_t bit)
+{
     uint8_t data[4];
     uint32_t value;
 
@@ -68,13 +69,15 @@ uint16_t M5HatMiniJoyC::getPOSValue(minijoyc_pos_index_t index,
     return value;
 }
 
-bool M5HatMiniJoyC::getButtonStatus() {
+bool M5HatMiniJoyC::getButtonStatus()
+{
     uint8_t data;
     readBytes(_addr, BUTTON_REG, &data, 1);
     return data;
 }
 
-void M5HatMiniJoyC::setLEDColor(uint32_t rgb888color) {
+void M5HatMiniJoyC::setLEDColor(uint32_t rgb888color)
+{
     uint8_t data[4];
     data[2] = rgb888color & 0xff;
     data[1] = (rgb888color >> 8) & 0xff;
@@ -82,7 +85,8 @@ void M5HatMiniJoyC::setLEDColor(uint32_t rgb888color) {
     writeBytes(_addr, RGB_LED_REG, data, 3);
 }
 
-void M5HatMiniJoyC::setOneCalValue(minijoyc_cal_index_t index, uint16_t data) {
+void M5HatMiniJoyC::setOneCalValue(minijoyc_cal_index_t index, uint16_t data)
+{
     uint8_t reg;
     uint8_t buf[4];
 
@@ -93,12 +97,14 @@ void M5HatMiniJoyC::setOneCalValue(minijoyc_cal_index_t index, uint16_t data) {
     delay(1000);
 }
 
-void M5HatMiniJoyC::setAllCalValue(uint16_t *data) {
+void M5HatMiniJoyC::setAllCalValue(uint16_t *data)
+{
     writeBytes(_addr, CAL_REG, (uint8_t *)data, 12);
     delay(1000);
 }
 
-uint16_t M5HatMiniJoyC::getCalValue(minijoyc_cal_index_t index) {
+uint16_t M5HatMiniJoyC::getCalValue(minijoyc_cal_index_t index)
+{
     if (index > 5) return 0;
     uint8_t data[4];
     uint8_t reg = index * 2 + CAL_REG;
@@ -107,7 +113,8 @@ uint16_t M5HatMiniJoyC::getCalValue(minijoyc_cal_index_t index) {
     return value;
 }
 
-uint8_t M5HatMiniJoyC::setI2CAddress(uint8_t addr) {
+uint8_t M5HatMiniJoyC::setI2CAddress(uint8_t addr)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->write(addr);
@@ -116,7 +123,8 @@ uint8_t M5HatMiniJoyC::setI2CAddress(uint8_t addr) {
     return _addr;
 }
 
-uint8_t M5HatMiniJoyC::getI2CAddress(void) {
+uint8_t M5HatMiniJoyC::getI2CAddress(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->endTransmission();
@@ -128,7 +136,8 @@ uint8_t M5HatMiniJoyC::getI2CAddress(void) {
     return RegValue;
 }
 
-uint8_t M5HatMiniJoyC::getFirmwareVersion(void) {
+uint8_t M5HatMiniJoyC::getFirmwareVersion(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(FIRMWARE_VERSION_REG);
     _wire->endTransmission();

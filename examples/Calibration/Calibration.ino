@@ -28,14 +28,15 @@ uint8_t cal_state = CAL_CENTER;  // Current calibration state
 
 M5HatMiniJoyC joyc;  // Joystick object
 
-static void waitMiniJoyCReady() {
-    while (!joyc.begin(&Wire, MiniJoyC_ADDR, MiniJoyC_SDA, MiniJoyC_SCL,
-                       100000UL)) {
+static void waitMiniJoyCReady()
+{
+    while (!joyc.begin(&Wire, MiniJoyC_ADDR, MiniJoyC_SDA, MiniJoyC_SCL, 100000UL)) {
         delay(100);  // Retry every 100ms
     }
 }
 
-static void drawHeader(const char* title) {
+static void drawHeader(const char* title)
+{
     M5.Display.fillScreen(BLACK);                 // Fill black background
     M5.Display.setCursor(0, 0);                   // Set cursor position
     M5.Display.setTextColor(YELLOW, BLACK);       // Set text color to yellow
@@ -44,7 +45,8 @@ static void drawHeader(const char* title) {
 }
 
 // Center Point Calibration
-static void cal_center() {
+static void cal_center()
+{
     waitMiniJoyCReady();  // Wait for joystick ready
 
     // Center coordinates and extreme values
@@ -93,7 +95,8 @@ static void cal_center() {
 }
 
 // Display Center Calibration Results
-static void cal_center_done() {
+static void cal_center_done()
+{
     drawHeader("CenterCal");  // Draw header
 
     M5.Display.setTextColor(WHITE, BLACK);  // White text
@@ -126,7 +129,8 @@ static void cal_center_done() {
 }
 
 // XY Axis Range Calibration
-static void cal_xy_range() {
+static void cal_xy_range()
+{
     waitMiniJoyCReady();  // Wait for joystick ready
 
     int16_t adc_min_x = joyc.getCalValue(Cal_X_min);  // X minimum
@@ -137,8 +141,7 @@ static void cal_xy_range() {
     int16_t adc_cen_y = joyc.getCalValue(Cal_Y_cen);  // Y center
 
     uint16_t cal_times     = 0;  // Number of complete sweeps
-    uint8_t cal_flag_x_min = 0, cal_flag_x_max = 0, cal_flag_y_min = 0,
-            cal_flag_y_max = 0;
+    uint8_t cal_flag_x_min = 0, cal_flag_x_max = 0, cal_flag_y_min = 0, cal_flag_y_max = 0;
 
     while (true) {
         M5.update();  // Update M5 input status
@@ -156,11 +159,9 @@ static void cal_xy_range() {
         if (adc_y < Y_DEFAULT_MIN) cal_flag_y_min = 1;  // Reached Y minimum
         if (adc_y > Y_DEFAULT_MAX) cal_flag_y_max = 1;  // Reached Y maximum
 
-        if (cal_flag_x_max && cal_flag_x_min && cal_flag_y_min &&
-            cal_flag_y_max) {
+        if (cal_flag_x_max && cal_flag_x_min && cal_flag_y_min && cal_flag_y_max) {
             cal_times++;  // Increment completion count
-            cal_flag_x_min = cal_flag_x_max = cal_flag_y_min = cal_flag_y_max =
-                0;
+            cal_flag_x_min = cal_flag_x_max = cal_flag_y_min = cal_flag_y_max = 0;
             if (cal_times > XY_CAL_TIMES) cal_times = XY_CAL_TIMES;
         }
 
@@ -171,8 +172,7 @@ static void cal_xy_range() {
 
         M5.Display.setTextColor(GREEN, BLACK);  // Green text
         M5.Display.setCursor(0, 80);
-        M5.Display.printf(
-            "%d", (int)(XY_CAL_TIMES - cal_times));  // Show remaining times
+        M5.Display.printf("%d", (int)(XY_CAL_TIMES - cal_times));  // Show remaining times
 
         M5.Display.setTextColor(WHITE, BLACK);  // White text
         M5.Display.setCursor(0, 120);
@@ -197,7 +197,8 @@ static void cal_xy_range() {
 }
 
 // Display Calibration Complete
-static void cal_done() {
+static void cal_done()
+{
     drawHeader("CalDone");  // Draw header
 
     M5.Display.setTextColor(GREEN, BLACK);  // Green text
@@ -221,7 +222,8 @@ static void cal_done() {
 }
 
 // Calibration Verification
-static void cal_verify() {
+static void cal_verify()
+{
     int8_t pos_x = joyc.getPOSValue(POS_X, _8bit);  // X axis position
     int8_t pos_y = joyc.getPOSValue(POS_Y, _8bit);  // Y axis position
 
@@ -244,7 +246,8 @@ static void cal_verify() {
 }
 
 // Restore Default Calibration Values
-static void recal_defaults() {
+static void recal_defaults()
+{
     uint16_t adc_cal_data[6];
     adc_cal_data[0] = X_DEFAULT_MIN;  // X min default
     adc_cal_data[1] = X_DEFAULT_MAX;  // X max default
@@ -257,7 +260,8 @@ static void recal_defaults() {
     delay(300);
 }
 
-void setup() {
+void setup()
+{
     M5.begin();
     waitMiniJoyCReady();  // Wait for MiniJoyC to be ready
 
@@ -267,7 +271,8 @@ void setup() {
     cal_state = CAL_VERIFY;
 }
 
-void loop() {
+void loop()
+{
     M5.update();  // Update M5 input status
 
     // Button A advances calibration flow
